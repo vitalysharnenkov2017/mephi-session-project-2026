@@ -1,0 +1,95 @@
+    1  groupadd students
+    2  useradd -u 1234 -g students -m -s /bin/bash user1
+    3  passwd user1
+    4  chage -M 90 user1
+    5  id user1
+    6  grep '^user1:' /etc/passwd
+    7  grep '^students:' /etc/group
+    8  chage -l user1
+    9  exit
+   10  parted /dev/vdb --script mklabel gpt mkpart primary ext4 0% 100%
+   11  mkfs.ext4 -L MEPHI_WEB /dev/vdb1
+   12  blkid /dev/vdb1
+   13  mkdir -p /mephi-web
+   14  echo 'LABEL=MEPHI_WEB /mephi-web ext4 defaults 0 0' >> /etc/fstab
+   15  mount -a
+   16  findmnt /mephi-web
+   17  df -h /mephi-web
+   18  blkid /dev/vdb1
+   19  systemctl daemon-reload
+   20  findmnt --verify
+   21  umount /mephi-web
+   22  mount -a
+   23  findmnt /mephi-web
+   24  dnf install -y policycoreutils-python-utils
+   25  semanage fcontext -a -t httpd_sys_content_t '/mephi-web(/.*)?'
+   26  restorecon -Rv /mephi-web
+   27  ls -Z /mephi-web
+   28  echo 'Hello from Student: М265324' > /mephi-web/index.html
+   29  chown root:root /mephi-web/index.html
+   30  chmod 644 /mephi-web/index.html
+   31  restorecon -v /mephi-web/index.html
+   32  curl http://localhost/
+   33  curl http://localhost/ > ~/curl.out
+   34  cat ~/curl.out
+   35  curl http://localhost/
+   36  groupadd -g 4444 curators
+   37  groupadd -g 5500 developers
+   38  useradd -u 5501 -m -s /bin/bash user1
+   39  useradd -u 5502 -m -s /bin/bash user2
+   40  useradd -u 5503 -m -s /bin/bash user3
+   41  useradd -m -G curators -s /bin/bash curator1
+   42  useradd -m -G curators -s /bin/bash curator2
+   43  usermod -aG developers user1
+   44  usermod -aG developers user2
+   45  usermod -aG developers user3
+   46  mkdir -p /data/mephi-2026
+   47  chown root:developers /data/mephi-2026
+   48  chmod 2770 /data/mephi-2026
+   49  setfacl -m g:curators:rX /data/mephi-2026
+   50  setfacl -d -m g:curators:rX /data/mephi-2026
+   51  groupadd -g 4444 curators
+   52  groupadd -g 5500 developers
+   53  ls -ld /data/mephi-2026
+   54  getfacl /data/mephi-2026
+   55  sudo -u user1 touch /data/mephi-2026/test-user1.txt
+   56  sudo -u user2 sh -c 'echo test > /data/mephi-2026/test-user1.txt'
+   57  sudo -u user3 cat /data/mephi-2026/test-user1.txt
+   58  sudo -u curator1 cat /data/mephi-2026/test-user1.txt
+   59  sudo -u curator1 sh -c 'echo x > /data/mephi-2026/test-user1.txt' && echo 'ОШИБКА: куратор записал файл' || echo 'OK: куратор не может изменять'
+   60  sudo -u user1 touch /data/mephi-2026/acl-test.txt
+   61  getfacl /data/mephi-2026/acl-test.txt
+   62  stat /data/mephi-2026 > ~/stat.out
+   63  stat /mephi-web >> ~/stat.out
+   64  chmod u-s /usr/sbin/tcpdump
+   65  setcap cap_net_raw=ep /usr/sbin/tcpdump
+   66  getcap /usr/sbin/tcpdump > ~/getcap.out
+   67  sudo -u user1 tcpdump -D
+   68  ls -Z /mephi-web
+   69  dnf install -y policycoreutils-python-utils
+   70  semanage fcontext -a -t httpd_sys_content_t '/mephi-web(/.*)?'
+   71  restorecon -Rv /mephi-web
+   72  ls -Z /mephi-web
+   73  restorecon -Rv /mephi-web
+   74  echo 'Hello from Student: М265324' > /mephi-web/index.html
+   75  chown root:root /mephi-web/index.html
+   76  chmod 644 /mephi-web/index.html
+   77  restorecon -v /mephi-web/index.html
+   78  curl http://localhost/
+   79  curl http://localhost/ > ~/curl.out
+   80  cat ~/curl.out
+   81  grep -RniE '^\s*root\s+/' /etc/nginx/nginx.conf /etc/nginx/conf.d/
+   82  root /usr/share/nginx/html;
+   83  root /usr/share/nginx/html
+   84  nano /etc/nginx/nginx.conf
+   85  nano /etc/nginx/conf.d/default.conf
+   86  nginx -t
+   87  systemctl reload nginx
+   88  systemctl status nginx --no-pager
+   89  curl http://localhost/
+   90  curl http://localhost/ > ~/curl.out
+   91  cat ~/curl.out
+   92  getenforce > ~/getenforce.out
+   93  stat /mephi-web >> ~/stat.out
+   94  journalctl -u nginx -b > ~/journalctl.out
+   95  history > ~/history.out

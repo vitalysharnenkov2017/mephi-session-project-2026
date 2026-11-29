@@ -1,0 +1,11 @@
+Иденти | Командная строка         | Дата и время     | Действия       | Изменен
+-------------------------------------------------------------------------------
+     9 | remove -y tcpdump        | 2026-11-29 17:07 | Removed        |    1   
+     8 | install -y nginx libcap- | 2026-11-29 17:07 | Install        |    6   
+     7 | update -y                | 2026-11-29 17:05 | I, O, U        |  126   
+     6 | install gh               | 2026-11-16 18:59 | Install        |    1  <
+     5 | install -y scrot         | 2026-11-16 18:48 | Install        |    3 > 
+     4 | update -y                | 2026-11-16 17:06 | I, O, U        |  363 EE
+     3 | autoremove -y --setopt=m | 2026-11-14 19:55 | Removed        |    1  <
+     2 | remove -y --setopt=metad | 2026-11-14 19:54 | Removed        |    1 >E
+     1 |                          | 2026-11-14 19:50 | Install        | 1944 EE
